@@ -14,6 +14,26 @@ Configuration controls storage paths, HTTP and gRPC listeners, raft, identity, m
 | `-metrics-disabled` | Disable metrics endpoint. |
 | `-tracing-endpoint` | OTLP/gRPC collector endpoint. |
 
+## Storage profile flags
+
+Storage profiles set Pebble defaults for local cache, memtable, compaction, L0, bytes-per-sync, and WAL bytes-per-sync behavior.
+
+| Flag | Environment | Purpose |
+| --- | --- | --- |
+| `-storage-profile` | `CEFAS_STORAGE_PROFILE` | Select `default`, `balanced`, or `write-heavy`. |
+| `-raft-storage-profile` | `CEFAS_RAFT_STORAGE_PROFILE` | Select the profile for the separate raft log/stable store. |
+| `-storage-backpressure` | `CEFAS_STORAGE_BACKPRESSURE_ENABLED` | Enable LSM-metric based write backpressure. |
+| `-storage-backpressure-reject-critical` | `CEFAS_STORAGE_BACKPRESSURE_REJECT_CRITICAL` | Reject writes when the storage pressure state is critical. |
+
+The Docker Compose cluster uses `balanced` by default because it is stable under common Docker Desktop memory limits. For performance runs on machines with a larger Docker VM memory allocation, opt into `write-heavy`:
+
+```sh
+STORAGE_PROFILE=write-heavy \
+docker compose -p cefas-cluster -f deploy/docker-compose.cluster.yml up --build -d
+```
+
+Use `balanced` for portable local development and repeatable CI-like checks. Use `write-heavy` for sustained ingest benchmarks when the host has enough memory for larger Pebble caches and memtables.
+
 ## Raft flags
 
 | Flag | Purpose |

@@ -4,13 +4,58 @@ Docker Compose is the smallest useful way to observe a replicated cefas deployme
 
 ## Start from the repository compose file
 
-The repository keeps a Compose template at `deploy/docker-compose.yml`.
+The repository keeps a single-node observability Compose template at `deploy/docker-compose.yml`.
 
 ```sh
 docker compose -f deploy/docker-compose.yml up --build
 ```
 
+For the three-node raft cluster used by local load tests, use `deploy/docker-compose.cluster.yml`:
+
+```sh
+docker compose -p cefas-cluster -f deploy/docker-compose.cluster.yml down -v
+docker compose -p cefas-cluster -f deploy/docker-compose.cluster.yml up --build -d
+```
+
+Default host endpoints:
+
+```text
+n1 HTTP: localhost:18081  gRPC: localhost:9191
+n2 HTTP: localhost:18082  gRPC: localhost:9192
+n3 HTTP: localhost:18083  gRPC: localhost:9193
+```
+
 The exact service names may change as the chart evolves, but the topology is stable: each node needs its own data directory, HTTP listener, gRPC listener, raft identity, raft bind address, and peer list.
+
+## Storage profiles for Compose
+
+The cluster Compose file supports storage profiles through `STORAGE_PROFILE`.
+
+Use the default `balanced` profile when Docker Desktop has its usual local memory limit, or when the goal is a stable developer cluster:
+
+```sh
+docker compose -p cefas-cluster -f deploy/docker-compose.cluster.yml up --build -d
+```
+
+Use `write-heavy` when the Docker VM has enough memory allocated for larger Pebble caches and memtables:
+
+```sh
+STORAGE_PROFILE=write-heavy \
+docker compose -p cefas-cluster -f deploy/docker-compose.cluster.yml up --build -d
+```
+
+On a local Docker Desktop VM with about 7.65 GiB available, `write-heavy` can run the bulk test but may OOM a follower during raft snapshot pressure. With Docker Desktop increased to about 64 GiB, the same `write-heavy` workload completed the full 30-minute benchmark with all three nodes alive.
+
+Keep `balanced` as the portable default. Treat `write-heavy` as an opt-in performance profile for larger local machines or production-like test hosts.
+
+Host ports can be changed without editing the file:
+
+```sh
+CEFAS_NODE1_GRPC_PORT=29491 \
+CEFAS_NODE2_GRPC_PORT=29492 \
+CEFAS_NODE3_GRPC_PORT=29493 \
+docker compose -p cefas-cluster -f deploy/docker-compose.cluster.yml up --build -d
+```
 
 ## What Compose demonstrates
 

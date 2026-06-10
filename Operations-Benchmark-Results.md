@@ -6,7 +6,7 @@ This page records reproducible local benchmark results for cefas. The goal is to
 
 The results below were captured on June 10, 2026 on a local development machine running Docker Desktop. The cluster tests used three cefas server containers in raft mode, each with its own persistent Docker volume.
 
-Container VM snapshot:
+Original container VM snapshot:
 
 ```text
 Architecture: arm64
@@ -15,6 +15,8 @@ Memory: 7.653 GiB
 Deployment: Docker Compose, 3 raft voters
 Client path: local gRPC over localhost port mappings
 ```
+
+The storage-profile comparison below also includes a later run on the same machine after Docker Desktop memory was raised to about 63.42 GiB.
 
 These numbers are local benchmark results, not a hosted-service SLA. They are useful for validating the engine path, raft replication path, client behavior, and the shape of tail latency under controlled local pressure.
 
@@ -205,13 +207,170 @@ The JSON report for this run was written locally as:
 
 Conclusion: the controlled soak passed cleanly. cefas sustained the target write and read rates for the full duration, returned every sampled key, and kept read tail latency below 1 ms p99 during the read phase.
 
+## Storage profile comparison
+
+The storage profile tests were run after adding explicit Pebble tuning profiles, LSM backpressure, raft/data store separation, admin compaction, and load-test scripts. The workload used a three-node raft cluster, 64 write workers, 64 read workers, 500-item write batches, and a 256-byte payload attribute.
+
+The two practical scenarios are:
+
+| Scenario | Docker memory | Profile | Outcome |
+| --- | ---: | --- | --- |
+| Portable local default | 7.653 GiB | `balanced` | Completed full bulk and 30-minute soak. |
+| Performance workstation | 63.42 GiB | `write-heavy` | Completed full bulk and 30-minute soak with better write latency. |
+
+The failed case was also useful: with only 7.653 GiB available to Docker, `write-heavy` completed the bulk phase but the third raft node was OOM-killed during snapshot pressure in the soak phase. The error was environmental memory pressure, not a data correctness failure; the bulk phase had zero write/read errors and found all 500,000 keys.
+
+### Balanced profile on Docker Desktop memory defaults
+
+Command shape:
+
+```sh
+STORAGE_PROFILE=balanced \
+PROJECT=cefas-loadtest-balanced-013 \
+RESET_CLUSTER=1 \
+RESULT_DIR=/tmp/cefas-bench/load-balanced-0.1.3-20260610T164320Z \
+scripts/bench_cluster.sh
+```
+
+Bulk result:
+
+```text
+write units:      2,000,000
+write elapsed:    9.528s
+write throughput: 209,900 items/s
+write errors:     0
+write p50:        146.717ms
+write p95:        207.670ms
+write p99:        258.980ms
+
+read units:       500,000
+read elapsed:     7.627s
+read throughput:  65,559 reads/s
+read errors:      0
+read p50:         934us
+read p95:         1.482ms
+read p99:         1.968ms
+read found:       500,000/500,000
+```
+
+Soak result:
+
+```text
+write duration:   15m
+write units:      13,500,000
+write throughput: 14,999.97 items/s
+write errors:     0
+write p50:        17.125ms
+write p95:        27.144ms
+write p99:        41.636ms
+
+read duration:    15m
+read units:       18,000,000
+read throughput:  19,996.97 reads/s
+read errors:      0
+read p50:         287us
+read p95:         702us
+read p99:         2.160ms
+read found:       18,000,000/18,000,000
+```
+
+Final memory snapshot:
+
+```text
+n1:     528.9 MiB
+n2:     1.621 GiB
+n3:     1.141 GiB
+leader: n2
+```
+
+Conclusion: `balanced` is the right portable default. It completed the sustained benchmark under the local Docker memory budget and kept read latency low.
+
+### Write-heavy profile with a 64 GiB Docker VM
+
+Command shape:
+
+```sh
+STORAGE_PROFILE=write-heavy \
+PROJECT=cefas-loadtest-writeheavy-64g \
+RESET_CLUSTER=1 \
+RESULT_DIR=/tmp/cefas-bench/load-writeheavy-64g-0.1.3-20260610T180514Z \
+scripts/bench_cluster.sh
+```
+
+Bulk result:
+
+```text
+write units:      2,000,000
+write elapsed:    8.739s
+write throughput: 228,855 items/s
+write errors:     0
+write p50:        134.849ms
+write p95:        189.938ms
+write p99:        231.759ms
+
+read units:       500,000
+read elapsed:     7.442s
+read throughput:  67,183 reads/s
+read errors:      0
+read p50:         925us
+read p95:         1.417ms
+read p99:         1.731ms
+read found:       500,000/500,000
+```
+
+Soak result:
+
+```text
+write duration:   15m
+write units:      13,500,000
+write throughput: 14,999.97 items/s
+write errors:     0
+write p50:        15.480ms
+write p95:        20.760ms
+write p99:        38.888ms
+
+read duration:    15m
+read units:       17,999,999
+read throughput:  19,997.01 reads/s
+read errors:      0
+read p50:         273us
+read p95:         900us
+read p99:         1.364ms
+read found:       17,999,999/17,999,999
+```
+
+Final memory snapshot:
+
+```text
+n1:     2.590 GiB
+n2:     2.651 GiB
+n3:     4.436 GiB
+leader: n3
+```
+
+Conclusion: `write-heavy` is the faster ingest profile when Docker has enough memory. In this run it improved bulk write throughput and reduced sustained write p95 compared with `balanced`, while keeping all nodes alive.
+
+### Operational choice
+
+Use `balanced` when:
+
+- The cluster must run on default Docker Desktop memory limits.
+- The run is a developer smoke, CI-like check, or portable reproduction.
+- Stability matters more than maximum ingest throughput.
+
+Use `write-heavy` when:
+
+- Docker or the target host has enough memory for larger Pebble caches and memtables.
+- The workload is sustained ingest or benchmark-oriented.
+- Resource monitoring is available for memory, compaction, snapshots, and raft health.
+
 ## Overall conclusion
 
 The current implementation is no longer just passing smoke tests. It has early evidence of a strong operational database core:
 
 - Direct gRPC single-node writes exceeded 200,000 items/s in a short maximum-pressure run.
-- A three-node raft cluster sustained more than 90,000 replicated write items/s in a bulk run.
-- A controlled raft soak sustained 10,000 writes/s and 20,000 reads/s for ten minutes total with zero client-visible errors.
+- A three-node raft cluster sustained more than 200,000 replicated write items/s in the latest bulk profile runs.
+- A controlled raft soak sustained 15,000 writes/s and about 20,000 reads/s for thirty minutes total with zero client-visible errors.
 - Point reads remained consistently low-latency in both bulk and soak tests.
 - Follower reads returned the expected data after raft replication.
 - The cluster accepted new writes after manual leader loss and re-election.
