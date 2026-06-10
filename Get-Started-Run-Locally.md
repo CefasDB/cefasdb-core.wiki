@@ -37,7 +37,7 @@ The server creates the data directory if it does not exist. HTTP requests go to 
   --billing-mode PAY_PER_REQUEST
 ```
 
-cefas accepts `--billing-mode` for AWS CLI compatibility, but it does not bill by request. The engine is self-hosted.
+cefas accepts `--billing-mode` as an ignored compatibility flag for existing command scripts. The engine is self-hosted and does not bill by request.
 
 ## Write and read an item
 
@@ -51,7 +51,7 @@ cefas accepts `--billing-mode` for AWS CLI compatibility, but it does not bill b
   --key '{"pk":{"S":"USER#1"},"sk":{"S":"PROFILE"}}'
 ```
 
-The wire shape is a DynamoDB-style attribute map. Strings are `{ "S": "..." }`, numbers are `{ "N": "..." }`, maps are `{ "M": { ... } }`, and lists are `{ "L": [ ... ] }`.
+The wire shape is a typed attribute map. Strings are `{ "S": "..." }`, numbers are `{ "N": "..." }`, maps are `{ "M": { ... } }`, and lists are `{ "L": [ ... ] }`.
 
 ## Query and scan
 

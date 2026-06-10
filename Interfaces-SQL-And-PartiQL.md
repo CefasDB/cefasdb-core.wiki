@@ -25,11 +25,11 @@ SELECT * FROM Stores WHERE haversine(loc, :center) <= 1500
 
 ## Update expressions
 
-The DynamoDB-style update path can be translated into cefas SQL update behavior. This keeps compatibility with scripts that already speak AWS-style update expressions while letting the engine use one mutation path internally.
+The CLI update path can be translated into cefas SQL update behavior. This keeps compatibility with expression-based mutation scripts while letting the engine use one mutation path internally.
 
 ## Parameters
 
-Parameters are represented as DynamoDB-style attribute values:
+Parameters are represented as typed attribute values:
 
 ```sh
 cefas execute-statement \

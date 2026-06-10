@@ -1,6 +1,6 @@
 # Concepts: Data Model
 
-cefas models operational data as tables containing DynamoDB-style items. Each table has a key schema, optional indexes, optional TTL configuration, and optional plugin-backed descriptors.
+cefas models operational data as tables containing typed document items. Each table has a key schema, optional indexes, optional TTL configuration, and optional plugin-backed descriptors.
 
 ## Tables
 
@@ -19,7 +19,7 @@ The table descriptor is persisted in the catalog. API handlers load the descript
 
 ## Items
 
-An item is a map from attribute name to typed value. The supported attribute family follows DynamoDB conventions:
+An item is a map from attribute name to typed value. The supported attribute family is:
 
 | Type | Meaning |
 | --- | --- |

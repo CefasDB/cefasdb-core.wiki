@@ -1,8 +1,8 @@
 # Concepts Overview
 
-cefas is a database server. It accepts table, item, query, plugin, backup, and cluster operations over HTTP and gRPC; persists them in an embedded Pebble LSM tree; optionally replicates writes through raft; and exposes specialized query behavior through a plugin registry.
+cefas is a high-performance NoSQL key-value and document database server. It accepts table, item, query, plugin, backup, and cluster operations over HTTP and gRPC; persists them in an embedded Pebble LSM tree; optionally replicates writes through raft; and exposes specialized query behavior through a plugin registry.
 
-The simplest useful sentence is this: cefas stores DynamoDB-shaped items in tables, adds SQL and PartiQL query surfaces, and lets plugins supply indexes, distance functions, estimators, and audience workflows without coupling those plugins to engine internals.
+The simplest useful sentence is this: cefas stores typed document items in partition-keyed tables, adds SQL and PartiQL query surfaces, and lets plugins supply indexes, distance functions, estimators, and audience workflows without coupling those plugins to engine internals.
 
 ## What this section covers
 
@@ -28,7 +28,7 @@ cefas is also not a plugin marketplace. Built-in plugins compile into the server
 
 **Table** means a named collection of items with a key schema.
 
-**Item** means a map of attribute names to DynamoDB-style attribute values.
+**Item** means a map of attribute names to typed attribute values.
 
 **Partition key** means the required key component used for identity and distribution.
 

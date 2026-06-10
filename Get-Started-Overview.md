@@ -5,7 +5,7 @@ This section is for readers who want cefas running before they study internals. 
 cefas ships as two Go binaries:
 
 - `cefas-server`, the database process.
-- `cefas`, the CLI that talks to the server over gRPC and exposes DynamoDB-like commands plus plugin operations.
+- `cefas`, the CLI that talks to the server over gRPC and exposes table, item, query, plugin, and cluster operations.
 
 The topology changes how cefas is operated, not how the data model works. A local process, a Docker container, a three-node Compose cluster, and a Kubernetes StatefulSet all expose the same table, item, query, plugin, backup, and cluster concepts.
 
@@ -20,7 +20,7 @@ go build -o cefas ./cmd/cefas-cli
 
 You will know which ports matter. The HTTP API defaults to `:8080`. The gRPC API is enabled with `-grpc`, commonly `:9090`. Raft is enabled with `-raft-bind`, and multi-raft deployments use a shared mux listener with `-mux`. Metrics are served on the HTTP listener unless disabled.
 
-You will know the first table workflow. A table has a partition key and an optional sort key. Items are DynamoDB-style attribute maps. The CLI mirrors the AWS DynamoDB shape for common commands, so the mental model carries over from `aws dynamodb` scripts.
+You will know the first table workflow. A table has a partition key and an optional sort key. Items are typed attribute maps, so documents can evolve without a migration for every new field.
 
 You will know where data lives. In single-node mode cefas stores table metadata, items, secondary indexes, TTL state, backups, and raft state under the configured data directory. Docker and Kubernetes deployments must mount that directory on persistent storage if data should survive process or node restarts.
 

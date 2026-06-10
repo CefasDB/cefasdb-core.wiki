@@ -11,7 +11,7 @@ The interfaces are different entry points into the same engine. A table created 
 
 ## CLI
 
-The CLI binary is `cefas`. It mirrors many `aws dynamodb` command names where that reduces friction:
+The CLI binary is `cefas`. It groups the operational surface into table, item, query, plugin, and cluster commands:
 
 ```sh
 cefas create-table ...
@@ -36,4 +36,4 @@ The SQL layer parses and plans a useful subset of `SELECT`, `INSERT`, `UPDATE`, 
 
 ## Go client
 
-The Go client package lives under `pkg/client`. It wraps gRPC calls and encodes the DynamoDB-style item model.
+The Go client package lives under `pkg/client`. It wraps gRPC calls and encodes the typed item model.
