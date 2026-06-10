@@ -33,4 +33,5 @@
 - [Configuration](Operations-Configuration)
 - [Backup And Restore](Operations-Backup-And-Restore)
 - [Observability](Operations-Observability)
+- [Benchmark Results](Operations-Benchmark-Results)
 - [Security And Privacy](Operations-Security-And-Privacy)

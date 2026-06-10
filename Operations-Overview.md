@@ -1,6 +1,6 @@
 # Operations Overview
 
-Operating cefas means managing data directories, configuration, identity, backups, metrics, logs, traces, raft membership, and upgrades. The database is a single binary, but production safety comes from the surrounding discipline.
+Operating cefas means managing data directories, configuration, identity, backups, metrics, logs, traces, raft membership, benchmark evidence, and upgrades. The database is a single binary, but production safety comes from the surrounding discipline.
 
 ## Operational baseline
 
@@ -12,6 +12,7 @@ Operating cefas means managing data directories, configuration, identity, backup
 - Test backup and restore.
 - Test restart and failover behavior.
 - Document the active deployment mode.
+- Keep benchmark results tied to reproducible commands and deployment shape.
 
 ## Data directory
 
@@ -46,4 +47,4 @@ Then check:
 
 ## Related pages
 
-Read [Configuration](Operations-Configuration), [Backup And Restore](Operations-Backup-And-Restore), [Observability](Operations-Observability), and [Security And Privacy](Operations-Security-And-Privacy).
+Read [Configuration](Operations-Configuration), [Backup And Restore](Operations-Backup-And-Restore), [Observability](Operations-Observability), [Benchmark Results](Operations-Benchmark-Results), and [Security And Privacy](Operations-Security-And-Privacy).

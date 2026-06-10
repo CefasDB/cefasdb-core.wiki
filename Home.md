@@ -18,7 +18,7 @@ The [Plugins](Plugins-Overview) section documents the plugin boundary and every 
 
 The [Interfaces](Interfaces-Overview) section covers the CLI, SQL and PartiQL surface, HTTP and gRPC APIs, and the Go client package. Read it when integrating cefas from another process.
 
-The [Operations](Operations-Overview) section covers configuration, backup and restore, observability, security, privacy, and production runbooks.
+The [Operations](Operations-Overview) section covers configuration, backup and restore, observability, benchmark results, security, privacy, and production runbooks.
 
 ## Quick paths
 
@@ -34,6 +34,7 @@ The [Operations](Operations-Overview) section covers configuration, backup and r
 | I want to author a plugin | [Plugin Authoring](Plugins-Authoring) |
 | I want CLI commands | [CLI](Interfaces-CLI) |
 | I want backup and restore | [Backup And Restore](Operations-Backup-And-Restore) |
+| I want benchmark evidence | [Benchmark Results](Operations-Benchmark-Results) |
 | I want ads audience privacy details | [Security And Privacy](Operations-Security-And-Privacy) |
 
 ## Source code and issues
