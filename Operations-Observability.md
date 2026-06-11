@@ -1,6 +1,6 @@
 # Operations: Observability
 
-cefas exposes logs, metrics, and tracing hooks. Use them together: logs explain what happened, metrics show whether it is still happening, and traces show where time was spent.
+Cefas DB exposes logs, metrics, and tracing hooks. Use them together: logs explain what happened, metrics show whether it is still happening, and traces show where time was spent.
 
 ## Logs
 

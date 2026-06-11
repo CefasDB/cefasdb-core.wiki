@@ -1,6 +1,6 @@
 # Interfaces: SQL And PartiQL
 
-cefas includes a SQL parser, planner, and executor for operational queries. It is not intended to be a full relational database. It is a pragmatic query surface over the item model and index system.
+Cefas DB includes a SQL parser, planner, and executor for operational queries. It is not intended to be a full relational database. It is a pragmatic query surface over the item model and index system.
 
 ## Supported statement families
 
@@ -25,7 +25,7 @@ SELECT * FROM Stores WHERE haversine(loc, :center) <= 1500
 
 ## Update expressions
 
-The CLI update path can be translated into cefas SQL update behavior. This keeps compatibility with expression-based mutation scripts while letting the engine use one mutation path internally.
+The CLI update path can be translated into Cefas DB SQL update behavior. This keeps compatibility with expression-based mutation scripts while letting the engine use one mutation path internally.
 
 ## Parameters
 

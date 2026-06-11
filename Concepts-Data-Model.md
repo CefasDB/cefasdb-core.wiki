@@ -1,6 +1,6 @@
 # Concepts: Data Model
 
-cefas models operational data as tables containing typed document items. Each table has a key schema, optional indexes, optional TTL configuration, and optional plugin-backed descriptors.
+Cefas DB models operational data as tables containing typed document items. Each table has a key schema, optional indexes, optional TTL configuration, and optional plugin-backed descriptors.
 
 ## Tables
 

@@ -1,6 +1,6 @@
 # Concepts: Deployment Modes
 
-cefas can run in several topologies. The API is stable across them; the difference is durability, failure behavior, and operational complexity.
+Cefas DB can run in several topologies. The API is stable across them; the difference is durability, failure behavior, and operational complexity.
 
 ## Local binary
 
@@ -8,7 +8,7 @@ Run `cefas-server` directly on a developer machine. This is best for development
 
 Use this mode when:
 
-- You are learning cefas.
+- You are learning Cefas DB.
 - You are debugging a CLI or SDK workflow.
 - You want a disposable local database.
 
@@ -21,7 +21,7 @@ Docker packages the server and its runtime environment. It is useful for integra
 Use this mode when:
 
 - You want repeatable local setup.
-- Another service needs cefas as a local dependency.
+- Another service needs Cefas DB as a local dependency.
 - You want to test image packaging.
 
 Mount the data directory on a volume if the data should survive container removal.

@@ -1,13 +1,13 @@
 # Get Started: Overview
 
-This section is for readers who want cefas running before they study internals. By the end of the section you can start a single node, create a table, write an item, query it, run the server in Docker, run a small replicated topology with Docker Compose, and understand how the Helm chart maps those same concepts onto Kubernetes.
+This section is for readers who want Cefas DB running before they study internals. By the end of the section you can start a single node, create a table, write an item, query it, run the server in Docker, run a small replicated topology with Docker Compose, and understand how the Helm chart maps those same concepts onto Kubernetes.
 
-cefas ships as two Go binaries:
+Cefas DB ships as two Go binaries:
 
 - `cefas-server`, the database process.
 - `cefas`, the CLI that talks to the server over gRPC and exposes table, item, query, plugin, and cluster operations.
 
-The topology changes how cefas is operated, not how the data model works. A local process, a Docker container, a three-node Compose cluster, and a Kubernetes StatefulSet all expose the same table, item, query, plugin, backup, and cluster concepts.
+The topology changes how Cefas DB is operated, not how the data model works. A local process, a Docker container, a three-node Compose cluster, and a Kubernetes StatefulSet all expose the same table, item, query, plugin, backup, and cluster concepts.
 
 ## What you will know after this section
 
@@ -22,7 +22,7 @@ You will know which ports matter. The HTTP API defaults to `:8080`. The gRPC API
 
 You will know the first table workflow. A table has a partition key and an optional sort key. Items are typed attribute maps, so documents can evolve without a migration for every new field.
 
-You will know where data lives. In single-node mode cefas stores table metadata, items, secondary indexes, TTL state, backups, and raft state under the configured data directory. Docker and Kubernetes deployments must mount that directory on persistent storage if data should survive process or node restarts.
+You will know where data lives. In single-node mode Cefas DB stores table metadata, items, secondary indexes, TTL state, backups, and raft state under the configured data directory. Docker and Kubernetes deployments must mount that directory on persistent storage if data should survive process or node restarts.
 
 You will know which deployment mode fits the current task. Local binary is best for development. Single Docker is best for demos and local integration. Docker Compose is the smallest useful replicated lab. Kubernetes is the production-oriented path when you need managed restarts, persistent volumes, service discovery, and operational policy.
 

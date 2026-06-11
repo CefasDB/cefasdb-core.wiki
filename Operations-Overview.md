@@ -1,6 +1,6 @@
 # Operations Overview
 
-Operating cefas means managing data directories, configuration, identity, backups, metrics, logs, traces, raft membership, benchmark evidence, and upgrades. The database is a single binary, but production safety comes from the surrounding discipline.
+Operating Cefas DB means managing data directories, configuration, identity, backups, metrics, logs, traces, raft membership, benchmark evidence, and upgrades. The database is a single binary, but production safety comes from the surrounding discipline.
 
 ## Operational baseline
 
@@ -20,7 +20,7 @@ The data directory contains the durable database state. In Docker and Kubernetes
 
 ## Config sources
 
-cefas accepts flags, environment variables, and YAML config. The practical order is:
+Cefas DB accepts flags, environment variables, and YAML config. The practical order is:
 
 1. Use config files for stable environment-level settings.
 2. Use environment variables for deployment-time injection.

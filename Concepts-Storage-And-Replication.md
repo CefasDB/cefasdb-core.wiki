@@ -1,6 +1,6 @@
 # Concepts: Storage And Replication
 
-cefas uses Pebble as its embedded storage engine. Pebble is an LSM-tree, so write-heavy workloads are committed as ordered key-value batches and compacted in the background.
+Cefas DB uses Pebble as its embedded storage engine. Pebble is an LSM-tree, so write-heavy workloads are committed as ordered key-value batches and compacted in the background.
 
 ## Namespaces
 
@@ -49,4 +49,4 @@ The important operational detail is that data placement follows the partition ke
 
 ## Backups and restore
 
-Backups use Pebble checkpoint semantics and cefas metadata to create named recovery points. Restore reads the backup and writes a new target table, preserving the source data without overwriting the original table by default.
+Backups use Pebble checkpoint semantics and Cefas DB metadata to create named recovery points. Restore reads the backup and writes a new target table, preserving the source data without overwriting the original table by default.

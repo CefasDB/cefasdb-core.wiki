@@ -1,6 +1,6 @@
 # Get Started: Run Locally
 
-This page starts a single cefas node on a laptop and exercises the table and item lifecycle. It is the best first run because it keeps every moving part visible: one process, one data directory, one HTTP listener, and one gRPC listener.
+This page starts a single Cefas DB node on a laptop and exercises the table and item lifecycle. It is the best first run because it keeps every moving part visible: one process, one data directory, one HTTP listener, and one gRPC listener.
 
 ## Build the binaries
 
@@ -37,7 +37,7 @@ The server creates the data directory if it does not exist. HTTP requests go to 
   --billing-mode PAY_PER_REQUEST
 ```
 
-cefas accepts `--billing-mode` as an ignored compatibility flag for existing command scripts. The engine is self-hosted and does not bill by request.
+Cefas DB accepts `--billing-mode` as an ignored compatibility flag for existing command scripts. The engine is self-hosted and does not bill by request.
 
 ## Write and read an item
 

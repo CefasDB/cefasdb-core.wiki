@@ -1,8 +1,8 @@
 # Concepts Overview
 
-cefas is a high-performance NoSQL key-value and document database server. It accepts table, item, query, plugin, backup, and cluster operations over HTTP and gRPC; persists them in an embedded Pebble LSM tree; optionally replicates writes through raft; and exposes specialized query behavior through a plugin registry.
+Cefas DB is a high-performance NoSQL key-value and document database server. It accepts table, item, query, plugin, backup, and cluster operations over HTTP and gRPC; persists them in an embedded Pebble LSM tree; optionally replicates writes through raft; and exposes specialized query behavior through a plugin registry.
 
-The simplest useful sentence is this: cefas stores typed document items in partition-keyed tables, adds SQL and PartiQL query surfaces, and lets plugins supply indexes, distance functions, estimators, and audience workflows without coupling those plugins to engine internals.
+The simplest useful sentence is this: Cefas DB stores typed document items in partition-keyed tables, adds SQL and PartiQL query surfaces, and lets plugins supply indexes, distance functions, estimators, and audience workflows without coupling those plugins to engine internals.
 
 ## What this section covers
 
@@ -18,11 +18,11 @@ The simplest useful sentence is this: cefas stores typed document items in parti
 
 [Authentication And Authorization](Concepts-Authentication-And-Authorization) covers bearer-token validation, identity provider configuration, and per-operation scopes.
 
-## What cefas is not
+## What Cefas DB is not
 
-cefas is not a broker. It does not model topics, consumer groups, or offsets. It is not an analytics warehouse. It is designed for operational workloads where an application needs low-latency primary-key access, conditional mutation, secondary lookup, spatial matching, or similarity search close to the write path.
+Cefas DB is not a broker. It does not model topics, consumer groups, or offsets. It is not an analytics warehouse. It is designed for operational workloads where an application needs low-latency primary-key access, conditional mutation, secondary lookup, spatial matching, or similarity search close to the write path.
 
-cefas is also not a plugin marketplace. Built-in plugins compile into the server. The plugin boundary exists to keep specialized logic out of the storage engine, not to load arbitrary untrusted code at runtime.
+Cefas DB is also not a plugin marketplace. Built-in plugins compile into the server. The plugin boundary exists to keep specialized logic out of the storage engine, not to load arbitrary untrusted code at runtime.
 
 ## The core vocabulary
 

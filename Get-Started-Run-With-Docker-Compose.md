@@ -1,6 +1,6 @@
 # Get Started: Run With Docker Compose
 
-Docker Compose is the smallest useful way to observe a replicated cefas deployment. It lets you run multiple `cefas-server` processes, persistent volumes, raft listeners, and a client-facing endpoint on a single machine.
+Docker Compose is the smallest useful way to observe a replicated Cefas DB deployment. It lets you run multiple `cefas-server` processes, persistent volumes, raft listeners, and a client-facing endpoint on a single machine.
 
 ## Start from the repository compose file
 

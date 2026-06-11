@@ -1,6 +1,6 @@
 # Plugins: Core Boundaries
 
-cefas keeps plugin code away from engine internals. This is enforced by tests, not convention.
+Cefas DB keeps plugin code away from engine internals. This is enforced by tests, not convention.
 
 ```mermaid
 flowchart LR

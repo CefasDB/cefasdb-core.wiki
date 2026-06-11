@@ -1,10 +1,10 @@
 # Operations: Benchmark Results
 
-This page records reproducible local benchmark results for cefas. The goal is to separate functional smoke tests from sustained load evidence and to make every result traceable to a command, deployment mode, and workload shape.
+This page records reproducible local benchmark results for Cefas DB. The goal is to separate functional smoke tests from sustained load evidence and to make every result traceable to a command, deployment mode, and workload shape.
 
 ## Test environment
 
-The results below were captured on June 10, 2026 on a local development machine running Docker Desktop. The cluster tests used three cefas server containers in raft mode, each with its own persistent Docker volume.
+The results below were captured on June 10, 2026 on a local development machine running Docker Desktop. The cluster tests used three Cefas DB server containers in raft mode, each with its own persistent Docker volume.
 
 Original container VM snapshot:
 
@@ -50,7 +50,7 @@ The main flags used by these tests were:
 
 ## Single-node direct gRPC baseline
 
-The first direct gRPC test was run against a single local cefas server. It used one table, 1,000,000 writes, 200,000 point reads, batch writes of 500 items, 64 write workers, and 64 read workers.
+The first direct gRPC test was run against a single local Cefas DB server. It used one table, 1,000,000 writes, 200,000 point reads, batch writes of 500 items, 64 write workers, and 64 read workers.
 
 Result:
 
@@ -109,7 +109,7 @@ n1 follower read throughput: 52,857 reads/s, found 100,000/100,000
 n3 follower read throughput: 53,995 reads/s, found 100,000/100,000
 ```
 
-Conclusion: with raft replication enabled, cefas sustained a high write rate and still served low-latency point reads. The write p99 reflects batch RPC latency, not per-item latency; each write RPC in this run carried 500 items.
+Conclusion: with raft replication enabled, Cefas DB sustained a high write rate and still served low-latency point reads. The write p99 reflects batch RPC latency, not per-item latency; each write RPC in this run carried 500 items.
 
 ## Failover validation
 
@@ -205,7 +205,7 @@ The JSON report for this run was written locally as:
 /tmp/cefas-bench/soak_5m_20260610.json
 ```
 
-Conclusion: the controlled soak passed cleanly. cefas sustained the target write and read rates for the full duration, returned every sampled key, and kept read tail latency below 1 ms p99 during the read phase.
+Conclusion: the controlled soak passed cleanly. Cefas DB sustained the target write and read rates for the full duration, returned every sampled key, and kept read tail latency below 1 ms p99 during the read phase.
 
 ## Storage profile comparison
 

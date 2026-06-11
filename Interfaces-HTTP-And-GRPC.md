@@ -1,6 +1,6 @@
 # Interfaces: HTTP And gRPC
 
-cefas exposes both HTTP/JSON and gRPC. HTTP is useful for simple clients and diagnostics. gRPC is the main typed API and the transport used by the CLI and Go client.
+Cefas DB exposes both HTTP/JSON and gRPC. HTTP is useful for simple clients and diagnostics. gRPC is the main typed API and the transport used by the CLI and Go client.
 
 ## HTTP
 

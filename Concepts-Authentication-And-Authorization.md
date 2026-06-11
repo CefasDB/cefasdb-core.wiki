@@ -1,6 +1,6 @@
 # Concepts: Authentication And Authorization
 
-cefas can run open in a trusted development environment or validate bearer tokens against an identity provider. Production deployments should enable token validation and configure per-operation authorization scopes.
+Cefas DB can run open in a trusted development environment or validate bearer tokens against an identity provider. Production deployments should enable token validation and configure per-operation authorization scopes.
 
 ## Identity provider configuration
 
@@ -46,4 +46,4 @@ For local examples, `--insecure` means plaintext gRPC. Production deployments sh
 
 ## Operational posture
 
-Do not expose an open cefas server to untrusted networks. Token validation and TLS should be part of the deployment baseline, not a later hardening pass.
+Do not expose an open Cefas DB server to untrusted networks. Token validation and TLS should be part of the deployment baseline, not a later hardening pass.

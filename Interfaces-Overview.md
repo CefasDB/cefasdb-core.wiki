@@ -1,6 +1,6 @@
 # Interfaces Overview
 
-cefas exposes four main interfaces:
+Cefas DB exposes four main interfaces:
 
 - CLI for operators and scripts.
 - HTTP/JSON for simple clients and compatibility.
@@ -20,7 +20,7 @@ cefas query ...
 cefas execute-statement ...
 ```
 
-The CLI also exposes cefas-specific operations for plugins, cohorts, top-k, audience selection, backups, and cluster membership.
+The CLI also exposes Cefas DB-specific operations for plugins, cohorts, top-k, audience selection, backups, and cluster membership.
 
 ## HTTP
 

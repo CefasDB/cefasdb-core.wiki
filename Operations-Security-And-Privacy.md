@@ -1,6 +1,6 @@
 # Operations: Security And Privacy
 
-Security in cefas has three layers: transport, identity, and operation authorization. Privacy-sensitive audience workflows add a fourth layer: avoid exporting raw member identity when aggregate answers are enough.
+Security in Cefas DB has three layers: transport, identity, and operation authorization. Privacy-sensitive audience workflows add a fourth layer: avoid exporting raw member identity when aggregate answers are enough.
 
 ## Transport
 
@@ -26,7 +26,7 @@ The audience workflow is designed around server-side selection and aggregate rep
 
 ## Threat model
 
-cefas reduces accidental raw identity export from audience workflows. It does not provide formal differential privacy, does not eliminate all timing side channels, and cannot prevent linkage attacks against external datasets. Treat privacy floors as a minimum operational control, not a mathematical guarantee.
+Cefas DB reduces accidental raw identity export from audience workflows. It does not provide formal differential privacy, does not eliminate all timing side channels, and cannot prevent linkage attacks against external datasets. Treat privacy floors as a minimum operational control, not a mathematical guarantee.
 
 ## Practical checklist
 

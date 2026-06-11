@@ -1,6 +1,6 @@
 # Plugins Overview
 
-cefas plugins are in-process Go implementations registered against `plugin.Default`. They provide specialized behavior without coupling that behavior to the storage engine.
+Cefas DB plugins are in-process Go implementations registered against `plugin.Default`. They provide specialized behavior without coupling that behavior to the storage engine.
 
 ## Plugin kinds
 

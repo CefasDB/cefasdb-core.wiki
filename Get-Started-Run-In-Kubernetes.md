@@ -1,6 +1,6 @@
 # Get Started: Run In Kubernetes
 
-The Kubernetes path packages cefas as a StatefulSet-oriented deployment with stable identity and persistent storage. Use it when you want cefas managed by the same control plane that manages the services using it.
+The Kubernetes path packages Cefas DB as a StatefulSet-oriented deployment with stable identity and persistent storage. Use it when you want Cefas DB managed by the same control plane that manages the services using it.
 
 ## Chart location
 
@@ -45,7 +45,7 @@ In a real deployment, services inside the cluster should connect through the Kub
 
 ## Storage
 
-Kubernetes must provide persistent volumes for the data directory. Treat the volume as the durable database state for the pod. If a pod is rescheduled with its PVC intact, cefas can reopen the local Pebble store and raft state.
+Kubernetes must provide persistent volumes for the data directory. Treat the volume as the durable database state for the pod. If a pod is rescheduled with its PVC intact, Cefas DB can reopen the local Pebble store and raft state.
 
 ## Operational checklist
 

@@ -1,6 +1,6 @@
 # Plugins: Authoring
 
-A cefas plugin is a Go type that implements one of the plugin contracts and registers itself during package initialization.
+A Cefas DB plugin is a Go type that implements one of the plugin contracts and registers itself during package initialization.
 
 ## Pick the plugin kind
 

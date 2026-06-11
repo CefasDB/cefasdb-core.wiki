@@ -1,6 +1,6 @@
 # Concepts: Query And Indexes
 
-cefas has three query layers:
+Cefas DB has three query layers:
 
 1. Primary-key and range access.
 2. Built-in secondary and spatial indexes.
